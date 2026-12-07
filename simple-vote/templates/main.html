@@ -1,0 +1,34 @@
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Main</h2>
+        {% if logs_cleared %}
+            <p role="status">All user logs cleared.</p>
+        {% endif %}
+        <form action="/transferMoney" method="post">
+            <input type="submit" value="Transfer Money">
+        </form>
+        <form action="/storeMoney" method="post">
+            <input type="submit" value="Store Money">
+        </form>
+        <form action="/trackInvoice" method="post">
+            <input type="submit" value="Invoice Tracker">
+        </form>
+        <form action="{{ url_for('simple_vote') }}" method="get">
+            <input type="submit" value="Simple Vote">
+        </form>
+        <form action="/log" method="post">
+            <input type="submit" value="User Log">
+        </form>
+        <form action="{{ url_for('clear_logs') }}" method="post" onsubmit="return confirm('Delete all user logs?');">
+            <input type="submit" value="Clear All Logs">
+        </form>
+        <form action="/" method="post">
+            <input type="submit" value="Exit">
+        </form>
+    </div>
+</body>
